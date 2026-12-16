@@ -32,3 +32,4 @@ Thumbs.db
 
 # Bulk-decompiled sts2.dll output (Scripts/decompile-sts2.sh)
 .decompiled/
+Scripts/game_drive/desk-*

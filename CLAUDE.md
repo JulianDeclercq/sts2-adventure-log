@@ -146,6 +146,11 @@ Logs location:
 - macOS: `~/Library/Application Support/SlayTheSpire2/logs`
 - Linux: `~/.local/share/SlayTheSpire2/logs`
 
+Crash triage (from #36):
+- `godot.log` is overwritten at every launch. The previous session is kept as `godot<YYYY-MM-DD>T<HH.MM.SS>.log` (time = when that session last wrote, so ≈ crash time); only the last 4 are kept.
+- A .NET exception that kills the process (thrown on a non-Godot thread) goes to stderr only, never to `godot.log`. Since v0.3.5 (`CrashLog.cs`) we also write it to `user://AdventureLog/crash.log`. Stack overflows and native crashes still only reach stderr. On Linux, capture that with Steam launch option `%command% > ~/sts2-console.log 2>&1`.
+- Sentry shuts down in modded runs (`[Sentry.GDExtension] Shutting down` in the log), so `user://sentry` has nothing for modded crashes.
+
 ## Dev Console
 
 Open with any of: `~`, `` ` ``, `*`, `'`
@@ -293,3 +298,11 @@ Per gotcha #10 — when using a game component, decompile a game class that alre
 - [Harmony Docs](https://harmony.pardeike.net/)
 - [Godot Docs](https://docs.godotengine.org/en/stable/getting_started/introduction/index.html)
 - StS Discord `#sts2-modding` channel
+
+## Driving the game from a Claude session
+
+Claude's shell runs in the hidden services session (session 0): windows started from it never show and clicks don't land. `Scripts/game_drive/desk.sh '<powershell>'` runs a command on the desktop through a one-shot `schtasks /it` task and prints its output (temp files land next to the script).
+- Launch: `desk.sh "Start-Process '<Sts2Path>\SlayTheSpire2.exe'"`
+- Screenshot: `desk.sh "& '<abs>\sts2shot.ps1' '<new>.png'"` (brings the game to the front; prints the window rect)
+- Click: `desk.sh "& '<abs>\sts2click.ps1' -X 1150 -Y 752"` (screen coordinates; at 1920x1080 fullscreen they match the screenshot)
+- First modded launch after an install shows "Load Mods?" (Load Mods at 1150,752 at 1080p), then the game quits and needs a relaunch.

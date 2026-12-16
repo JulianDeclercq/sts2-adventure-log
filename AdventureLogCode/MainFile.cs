@@ -12,6 +12,7 @@ public partial class MainFile : Node
 
     public static void Initialize()
     {
+        CrashLog.Install();
         LinuxCompat.EnsureUnwinder();
 
         // Not PatchAll: it stops at the first failure, so one method changed by a game
