@@ -32,3 +32,6 @@ Thumbs.db
 
 # Bulk-decompiled sts2.dll output (Scripts/decompile-sts2.sh)
 .decompiled/
+
+# Steam Workshop uploader + its workspace (third-party binary, not ours to publish)
+tools/

@@ -50,7 +50,7 @@ These are the failures that only show up when the game loads the mod. Verify the
 
 ## Steam Workshop re-upload
 
-The workshop item keeps serving the old dll until re-uploaded. The uploader lives at `C:\Users\julian\Downloads\ModUploader-win-x64\`; its workspace folder is `AdventureLog/` (separate from this repo). The existing item id is tracked in `AdventureLog/mod_id.txt` — same upload command **updates** that item, never creates a new one.
+The workshop item keeps serving the old dll until re-uploaded. The uploader lives at `tools/ModUploader/` in this repo (gitignored, so local to this PC); its workspace folder is `AdventureLog/`. The existing item id is tracked in `AdventureLog/mod_id.txt` — same upload command **updates** that item, never creates a new one.
 
 1. Bump `version` in this repo's `AdventureLog.json` (e.g. `v0.3.1` → `v0.3.2`).
 2. Copy the fresh build + manifest into the uploader workspace `content/`:
@@ -58,13 +58,13 @@ The workshop item keeps serving the old dll until re-uploaded. The uploader live
    cp .godot/mono/temp/bin/Release/AdventureLog.dll "<uploader>/AdventureLog/content/"
    cp AdventureLog.json                            "<uploader>/AdventureLog/content/"
    ```
-3. Set `changeNote` in `<uploader>/AdventureLog/workshop.json` to what changed.
+3. Set `changeNote` in `<uploader>/AdventureLog/workshop.json` to what changed. **Leave every other field `null`** (= keep what's live): filling them in overwrites the Workshop page, and `visibility` can make the item private. `image.png` is uploaded as the thumbnail, so keep it equal to `workshop/preview.png`.
 4. Upload (Steam must be running). `-w` is resolved relative to the current dir, so run **from the uploader folder**:
    ```
-   cd "C:\Users\julian\Downloads\ModUploader-win-x64"
+   cd tools/ModUploader
    .\ModUploader.exe upload -w AdventureLog
    ```
-   Success line: `Successfully uploaded 'Adventure Log' to the workshop with id <id>!`. (`k_EItemUpdateStatusInvalid` near the end is normal noise, not an error.)
+   Success line: `Successfully uploaded '' to the workshop with id <id>!` (the name is blank because `title` is `null`). (`k_EItemUpdateStatusInvalid` near the end is normal noise, not an error.)
 5. Commit the version bump.
 
 Note: `/sts-2-release` is a separate flow for **GitHub Releases**, not Steam Workshop.

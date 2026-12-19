@@ -1,0 +1,6 @@
+[
+ {"src": "src/neurosurge.jpg", "box": [960, 250, 1718, 900], "title": "EVERY CARD AND EVERY HIT", "sub": "Damage, block, powers, relics, energy and recalls, turn by turn", "out": "01-every-card.png"},
+ {"src": "src/coop.jpg", "box": [2060, 100, 2985, 600], "title": "TRACKS EVERY PLAYER", "sub": "Co-op: each action labeled with its owner. Only you need the mod", "out": "02-coop.png"},
+ {"src": "src/tooltip.jpg", "box": [1030, 290, 1710, 900], "title": "HOVER FOR DETAILS", "sub": "Tooltips explain powers and highlight the creatures involved", "out": "03-hover.png"},
+ {"src": "src/inspect.jpg", "box": [1030, 290, 1710, 900], "title": "CLICK TO INSPECT", "sub": "Click a card row to open the card", "out": "04-inspect.png"}
+]
